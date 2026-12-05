@@ -117,18 +117,20 @@ body.light .ledger-form,body.light .standalone-card{background:#fff;color:#111;b
 body.light .ledger-form .field label,body.light .standalone-card .field label{color:#344054}
 body.light .ledger-form .field input,body.light .ledger-form .field select,body.light .ledger-form .field textarea,body.light .standalone-card .field input,body.light .standalone-card .field select,body.light .standalone-card .field textarea{background:#fff;color:#111;border-color:#d0d5dd}
 
+
+.calc-card{max-width:620px;margin:0 auto}.calc-display{background:#0c1626;border:1px solid #34445b;border-radius:15px;padding:22px 16px;margin:15px 0;font-size:clamp(32px,8vw,48px);font-weight:bold;text-align:left;overflow-x:auto;min-height:92px;color:var(--text);font-variant-numeric:tabular-nums}.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.calc-keys button{min-height:62px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:23px;font-weight:bold}.calc-keys button:active{transform:scale(.97);border-color:var(--gold)}.calc-keys .calc-op{color:var(--gold2);background:#d8ad5518}.calc-keys .calc-clear{color:#ff8995}.calc-keys .calc-equals{background:linear-gradient(120deg,#efd18a,#bc8b3d);color:#172033;border:0}.calc-keys .calc-zero{grid-column:span 2}body.light .calc-display{background:#fff;color:#172033;border-color:#d0d5dd}body.light .calc-keys button{background:#fff;color:#172033;border-color:#d9dee8}body.light .calc-keys .calc-op{color:#9a6c1f;background:#fbf4e7}body.light .calc-keys .calc-equals{background:linear-gradient(120deg,#efd18a,#bc8b3d);color:#172033}
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
 <section class="hero"><div class="eyebrow">SMART BUSINESS TOOLS</div><h2>إدارة حساباتك… بذكاء وبساطة</h2><p>احسب النسب والخصومات والأرباح، وسجّل كل اللي ليك واللي عليك في دفتر حسابات منظم وسهل الاستخدام.</p></section>
-<nav class="nav"><button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button></nav>
+<nav class="nav"><button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button><button class="tab" data-page="calculatorPage">آلة حاسبة</button></nav>
 <main>
 <section id="percentPage" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
 <div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب المبلغ"></div>
 <div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percentRate" type="text" inputmode="decimal" autocomplete="off" placeholder="اكتب النسبة يدويًا"></div>
 <div class="chips" id="percentChips"></div>
-<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">0.00 ج.م</strong></div></div>
+<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">0 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">0 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">0 ج.م</strong></div></div>
 </div>
 <div class="card span-12"><h3>تقسيم مبلغ بين أشخاص</h3><p class="sub">حدد المبلغ وعدد الأشخاص، واكتب نسبة استحقاق كل شخص.</p>
 <div class="row"><div class="field"><label>المبلغ المراد تقسيمه (جنيه)</label><input id="splitAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب المبلغ"></div>
@@ -137,13 +139,14 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 <div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">0%</strong></div><div id="splitResults"></div></div>
 </div>
 </div></section>
+<section id="calculatorPage" class="page hidden"><div class="card span-12 calc-card"><h3>آلة حاسبة</h3><p class="sub">عمليات الجمع والطرح والضرب والقسمة وحساب النسبة.</p><div class="calc-display" id="calcDisplay" dir="ltr" aria-live="polite">0</div><div class="calc-keys" id="calcKeys"><button class="calc-clear" data-action="clear">AC</button><button data-action="delete">⌫</button><button data-action="percent">%</button><button class="calc-op" data-op="÷">÷</button><button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button><button class="calc-op" data-op="×">×</button><button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button><button class="calc-op" data-op="−">−</button><button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button><button class="calc-op" data-op="+">+</button><button data-num="0" class="calc-zero">0</button><button data-action="decimal">.</button><button class="calc-equals" data-action="equals">=</button></div></div></section>
 <section id="ledger" class="page hidden">
 <div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><button class="ledger-add header-plus" id="addNewAccount" title="إضافة حساب">+</button></div><button class="btn secondary new-ledger-btn" id="openNewLedger">+ دفتر جديد</button></div>
 <div class="ledger-pages" id="ledgerPages"></div>
 <div class="ledger-search"><input id="searchEntries" placeholder="⌕  بحث"></div>
 <div class="ledger-list" id="entries"><div class="ledger-empty">لا توجد حسابات مسجلة بعد.</div></div>
-<div class="ledger-totals"><div class="ledger-total in">ليك<strong id="totalIn">0.00 ج.م</strong></div><div class="ledger-total out">عليك<strong id="totalOut">0.00 ج.م</strong></div></div>
-<div class="ledger-total" style="margin-top:12px">الصافي<strong id="net">0.00 ج.م</strong></div>
+<div class="ledger-totals"><div class="ledger-total in">ليك<strong id="totalIn">0 ج.م</strong></div><div class="ledger-total out">عليك<strong id="totalOut">0 ج.م</strong></div></div>
+<div class="ledger-total" style="margin-top:12px">الصافي<strong id="net">0 ج.م</strong></div>
 </section>
 <section id="editAccountPage" class="page hidden">
 <div class="standalone-head"><button class="back-btn" id="backFromEdit">←</button><h3>تعديل الحساب</h3></div>
@@ -174,7 +177,7 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 <div class="standalone-head"><button class="back-btn" id="backFromAdd">←</button><h3>إضافة حركة</h3></div>
 <div class="standalone-card">
 <div class="field"><label>اسم الشخص / وصف الحساب</label><input id="entryName" placeholder="مثال: حساب محمد"></div>
-<div class="row"><div class="field"><label>نوع الحساب</label><select id="entryType"><option value="in">ليك</option><option value="out">عليك</option></select></div><div class="field"><label>المبلغ (جنيه)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div>
+<div class="row"><div class="field"><label>نوع الحساب</label><select id="entryType"><option value="in">ليك</option><option value="out">عليك</option></select></div><div class="field"><label>المبلغ (جنيه)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="اكتب المبلغ"></div></div>
 <div class="field"><label>ملاحظات (اختياري)</label><textarea id="entryNote" rows="3" placeholder="تفاصيل إضافية..."></textarea></div>
 <button class="btn" id="saveEntry">حفظ الحركة</button>
 </div>
@@ -182,7 +185,7 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 
 </main><footer>بزنس ستور © <span id="year"></span> — أدوات عملية لإدارة حساباتك</footer></div>
 <script>
-const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+const $=id=>document.getElementById(id), money=n=>{let v=Number(n)||0;return v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+' ج.م'};
 const themeBtn=$('themeToggle');
 try{if(localStorage.getItem('business_store_theme')==='light')document.body.classList.add('light')}catch(e){}
 function updateThemeIcon(){themeBtn.textContent=document.body.classList.contains('light')?'☀️':'🌙';}
@@ -317,5 +320,13 @@ function calcSplit(){
 $('peopleCount').addEventListener('input',buildPeopleFields);
 $('splitAmount').addEventListener('input',calcSplit);
 buildPeopleFields();
+
+// Basic calculator
+let calcCurrent='0',calcStored=null,calcOperator=null,calcReset=false;
+function renderCalc(){$('calcDisplay').textContent=calcCurrent;}
+function calcNumber(n){if(calcReset){calcCurrent='0';calcReset=false;}if(n==='.'&&calcCurrent.includes('.'))return;calcCurrent=calcCurrent==='0'&&n!=='.'?n:calcCurrent+n;renderCalc();}
+function calcOperate(op){if(calcStored!==null&&!calcReset)calcEquals();calcStored=Number(calcCurrent);calcOperator=op;calcReset=true;}
+function calcEquals(){if(calcStored===null||!calcOperator)return;let b=Number(calcCurrent),a=calcStored,result=0;if(calcOperator==='+')result=a+b;else if(calcOperator==='−')result=a-b;else if(calcOperator==='×')result=a*b;else if(calcOperator==='÷')result=b===0?NaN:a/b;calcCurrent=Number.isFinite(result)?String(Number(result.toFixed(10))):'خطأ';calcStored=null;calcOperator=null;calcReset=true;renderCalc();}
+$('calcKeys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.num!==undefined){calcNumber(b.dataset.num);return;}if(b.dataset.op){calcOperate(b.dataset.op);return;}const a=b.dataset.action;if(a==='clear'){calcCurrent='0';calcStored=null;calcOperator=null;calcReset=false;}else if(a==='delete'){calcCurrent=calcCurrent.length>1?calcCurrent.slice(0,-1):'0';}else if(a==='decimal')calcNumber('.');else if(a==='percent'){calcCurrent=String(Number(calcCurrent)/100);calcReset=true;}else if(a==='equals')calcEquals();renderCalc();});
 $('year').textContent=new Date().getFullYear();
 </script></body></html>

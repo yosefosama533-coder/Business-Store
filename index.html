@@ -28,6 +28,35 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .hidden{display:none!important}footer{text-align:center;color:#718096;font-size:12px;padding:25px 0}
 @media(max-width:760px){.shell{padding:15px}.span-7,.span-5{grid-column:span 12}.stats{grid-template-columns:1fr}.hero{padding:22px}.brand h1{font-size:18px}.pill{display:none}}
 @media(max-width:420px){.row{grid-template-columns:1fr}.tab{flex:1;padding:10px 8px;font-size:12px}}
+
+/* Customer ledger layout */
+.page#ledger{background:#fff;color:#111;border-radius:22px;padding:20px;box-shadow:0 12px 40px #00012}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ledger-head h3{font-size:23px;margin:0}
+.ledger-search{position:relative;margin:16px 0 22px}
+.ledger-search input{width:100%;background:#fff;color:#151515;border:0;border-radius:40px;padding:17px 20px;box-shadow:0 8px 35px #00012;font-size:17px}
+.ledger-list{background:#fff;color:#111;border-radius:18px;padding:0 14px;overflow:hidden}
+.ledger-row{display:grid;grid-template-columns:34px minmax(78px,1fr) 40px minmax(110px,2fr) 40px;align-items:center;gap:8px;min-height:88px;border-bottom:1px solid #dedede;padding:10px 0}
+.ledger-row:last-child{border-bottom:0}
+.ledger-arrow{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;justify-self:center}
+.ledger-arrow.up{border-bottom:25px solid #58c66b}
+.ledger-arrow.down{border-top:25px solid #f04d4d}
+.ledger-balance{font-size:clamp(16px,3.6vw,22px);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger-count{width:34px;height:34px;border:2px solid #a4a4a4;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#f7f7f7}
+.ledger-name{font-size:clamp(15px,3.6vw,21px);line-height:1.45;text-align:center;overflow-wrap:anywhere}
+.ledger-add{border:0;background:transparent;color:#111;font-size:38px;line-height:1;padding:0}
+.ledger-add:active{color:#3682ee}
+.ledger-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ledger-total{background:#fff;border:1px solid #e3e3e3;border-radius:14px;padding:13px;color:#111;text-align:center}
+.ledger-total strong{display:block;font-size:18px;margin-top:6px}
+.ledger-total.in strong{color:#27a84b}.ledger-total.out strong{color:#e54848}
+.ledger-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.ledger-form{background:#f8fafc;color:#111;border:1px solid #e1e5eb;border-radius:15px;padding:15px;margin:14px 0}
+.ledger-form .field label{color:#344054}
+.ledger-form .field input,.ledger-form .field select,.ledger-form .field textarea{background:#fff;color:#111;border-color:#d0d5dd}
+.ledger-empty{padding:28px;text-align:center;color:#667085}
+@media(max-width:420px){.ledger-row{grid-template-columns:25px minmax(65px,1fr) 34px minmax(95px,1.5fr) 32px;gap:5px}.ledger-arrow{border-left-width:13px;border-right-width:13px}.ledger-arrow.up{border-bottom-width:21px}.ledger-arrow.down{border-top-width:21px}.ledger-add{font-size:32px}}
+
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="pill">أدواتك المالية في مكان واحد</div></header>
@@ -37,9 +66,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 <section id="percent" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
 <div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="0.01" value="100"></div>
-<div class="field"><label>النسبة المئوية</label><input id="percent" type="number" min="0" step="0.01" value="2"></div>
+<div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percent" type="number" min="0" step="0.01" value="5"></div>
 <div class="chips" id="percentChips"></div>
-<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">2.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">102.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">98.00 ج.م</strong></div></div>
+<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">5.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">105.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">95.00 ج.م</strong></div></div>
 </div>
 <div class="card span-12"><h3>تقسيم مبلغ بين أشخاص</h3><p class="sub">حدد المبلغ وعدد الأشخاص، واكتب نسبة استحقاق كل شخص.</p>
 <div class="row"><div class="field"><label>المبلغ المراد تقسيمه (جنيه)</label><input id="splitAmount" type="number" min="0" step="0.01" value="500"></div>
@@ -48,33 +77,52 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 <div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">140%</strong></div><div id="splitResults"></div></div>
 </div>
 </div></section>
-<section id="ledger" class="page hidden"><div class="grid">
-<div class="card span-5"><h3>إضافة حركة جديدة</h3><p class="sub">سجّل المبلغ اللي ليك أو اللي عليك.</p>
-<div class="field"><label>اسم الشخص / وصف العملية</label><input id="entryName" placeholder="مثال: حساب محمد"></div>
+<section id="ledger" class="page hidden">
+<div class="ledger-head"><h3>عملاء</h3><button class="btn secondary" id="toggleLedgerForm">+ إضافة حركة</button></div>
+<div class="ledger-search"><input id="searchEntries" placeholder="⌕  بحث"></div>
+<div class="ledger-form hidden" id="ledgerForm">
+<div class="field"><label>اسم الشخص / وصف الحساب</label><input id="entryName" placeholder="مثال: حساب محمد"></div>
 <div class="row"><div class="field"><label>نوع الحساب</label><select id="entryType"><option value="in">ليك</option><option value="out">عليك</option></select></div><div class="field"><label>المبلغ (جنيه)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div>
 <div class="field"><label>ملاحظات (اختياري)</label><textarea id="entryNote" rows="2" placeholder="تفاصيل إضافية..."></textarea></div>
-<button class="btn" id="saveEntry">+ حفظ الحركة</button>
+<div class="ledger-actions"><button class="btn" id="saveEntry">حفظ الحركة</button><button class="btn secondary" id="cancelLedgerForm">إلغاء</button></div>
 </div>
-<div class="card span-7"><h3>ملخص الحسابات</h3><p class="sub">إجمالي المستحقات والمديونيات وصافي الحساب.</p>
-<div class="stats"><div class="stat"><span>إجمالي ليك</span><strong class="green" id="totalIn">0.00 ج.م</strong></div><div class="stat"><span>إجمالي عليك</span><strong class="red" id="totalOut">0.00 ج.م</strong></div><div class="stat"><span>صافي الحساب</span><strong id="net">0.00 ج.م</strong></div></div>
-<div class="field" style="margin-top:18px"><label>بحث في الحركات</label><input id="searchEntries" placeholder="ابحث بالاسم أو الملاحظات..."></div>
-<div id="entries"><div class="empty">لسه مفيش حركات مسجلة. ابدأ بإضافة أول حساب.</div></div>
-</div></div></section>
+<div class="ledger-list" id="entries"><div class="ledger-empty">لا توجد حسابات مسجلة بعد.</div></div>
+<div class="ledger-totals"><div class="ledger-total in">ليك<strong id="totalIn">0.00 ج.م</strong></div><div class="ledger-total out">عليك<strong id="totalOut">0.00 ج.م</strong></div></div>
+<div class="ledger-total" style="margin-top:12px">الصافي<strong id="net">0.00 ج.م</strong></div>
+</section>
 
 </main><footer>بزنس ستور © <span id="year"></span> — أدوات عملية لإدارة حساباتك</footer></div>
 <script>
-const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));}));
-const chips=[1,2,3,5,10,15,20,25,50];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===2?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
+const chips=[5,10,20,30,40,50,60,70,80,90];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===5?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
 function calcPercent(){let a=Math.max(0,Number($('amount').value)||0),p=Math.max(0,Number($('percent').value)||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
 $('amount').addEventListener('input',calcPercent);$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent()});calcPercent();
 const STORE='business_store_ledger_v1';let records=[];try{records=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){records=[]}
 function persist(){localStorage.setItem(STORE,JSON.stringify(records))}
-function renderEntries(){let q=$('searchEntries').value.trim().toLowerCase(),filtered=records.filter(r=>(r.name+' '+r.note).toLowerCase().includes(q));let incoming=records.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0),outgoing=records.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0),net=incoming-outgoing;$('totalIn').textContent=money(incoming);$('totalOut').textContent=money(outgoing);$('net').textContent=money(net);$('net').className=net>=0?'green':'red';if(!filtered.length){$('entries').innerHTML='<div class="empty">'+(records.length?'لا توجد نتائج مطابقة للبحث.':'لسه مفيش حركات مسجلة. ابدأ بإضافة أول حساب.')+'</div>';return}
-$('entries').innerHTML=filtered.slice().reverse().map(r=>`<div class="entry"><div><div class="entry-title">${esc(r.name)}</div><div class="entry-meta">${new Date(r.date).toLocaleDateString('ar-EG')} ${r.note?' · '+esc(r.note):''}</div></div><div style="text-align:left"><strong class="${r.type==='in'?'green':'red'}">${r.type==='in'?'+':'−'} ${money(r.amount)}</strong><div style="margin-top:7px"><button class="btn danger small" onclick="deleteEntry('${r.id}')">حذف</button></div></div></div>`).join('')}
+function renderEntries(){
+ let q=$('searchEntries').value.trim().toLowerCase();
+ let incoming=records.filter(r=>r.type==='in').reduce((sum,r)=>sum+r.amount,0);
+ let outgoing=records.filter(r=>r.type==='out').reduce((sum,r)=>sum+r.amount,0);
+ let net=incoming-outgoing;
+ $('totalIn').textContent=money(incoming);$('totalOut').textContent=money(outgoing);
+ $('net').textContent=money(net);$('net').className=net>=0?'green':'red';
+ let groups={};
+ records.forEach(r=>{let k=r.name.trim().toLowerCase();if(!groups[k])groups[k]={name:r.name,in:0,out:0,count:0,notes:[]};groups[k][r.type==='in'?'in':'out']+=r.amount;groups[k].count++;groups[k].notes.push(r.note||'')});
+ let list=Object.values(groups).filter(g=>(g.name+' '+g.notes.join(' ')).toLowerCase().includes(q));
+ if(!list.length){$('entries').innerHTML='<div class="ledger-empty">'+(records.length?'لا توجد نتائج مطابقة للبحث.':'لا توجد حسابات مسجلة بعد.')+'</div>';return}
+ $('entries').innerHTML=list.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(g=>{
+  let balance=g.in-g.out,cls=balance>=0?'up':'down';
+  return `<div class="ledger-row"><span class="ledger-arrow ${cls}"></span><span class="ledger-balance">${money(Math.abs(balance)).replace(' ج.م','')}</span><span class="ledger-count">${g.count}</span><span class="ledger-name">${esc(g.name)}</span><button class="ledger-add" title="إضافة حركة لهذا الحساب" onclick="quickAdd('${esc(g.name).replace(/'/g,'&#39;')}')">+</button></div>`;
+ }).join('');
+}
+window.quickAdd=name=>{$('entryName').value=name;$('ledgerForm').classList.remove('hidden');$('entryAmount').focus();};
+
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.deleteEntry=id=>{if(confirm('متأكد إنك عاوز تحذف الحركة دي؟')){records=records.filter(r=>r.id!==id);persist();renderEntries()}}
 $('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries()};
+$('toggleLedgerForm').onclick=()=>$('ledgerForm').classList.toggle('hidden');
+$('cancelLedgerForm').onclick=()=>$('ledgerForm').classList.add('hidden');
 $('searchEntries').addEventListener('input',renderEntries);renderEntries();
 
 

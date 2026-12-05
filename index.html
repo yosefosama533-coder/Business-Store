@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>بزنس ستور | Business Store</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--gold:#d8ad55;--gold2:#f0d28d;--text:#f4f5f7;--muted:#9aa8bc;--green:#2fca83;--red:#ff6474;--line:#26354c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2b43 0,#0b1220 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1150px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 25px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f4d48d,#a87827);display:grid;place-items:center;color:#152033;font-weight:900;font-size:25px;box-shadow:0 8px 25px #d8ad5533}
+.brand h1{font-size:22px;margin:0}.brand small{color:var(--muted);letter-spacing:1.5px}
+.pill{border:1px solid #6e572f;color:var(--gold2);background:#d8ad5514;border-radius:30px;padding:9px 13px;font-size:12px}
+.hero{padding:27px;border:1px solid #34445a;border-radius:24px;background:linear-gradient(115deg,#1b2b43dd,#121d30ee);box-shadow:0 18px 55px #0004;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8ad5522;border-radius:50%;left:-65px;top:-105px;box-shadow:0 0 0 25px #d8ad5508,0 0 0 55px #d8ad5505}
+.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:2px}.hero h2{font-size:clamp(25px,4vw,38px);margin:12px 0}.hero p{color:var(--muted);line-height:1.8;margin:0;max-width:650px}
+.nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);color:var(--muted);background:#111b2b;padding:11px 16px;border-radius:12px}.tab.active{background:linear-gradient(120deg,#e9c778,#bd8c39);color:#172033;border-color:transparent;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 12px 35px #0002}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-12{grid-column:span 12}
+.card h3{margin:0 0 7px;font-size:18px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.7}
+.field{display:flex;flex-direction:column;gap:8px;margin:13px 0}.field label{font-size:13px;color:#c5d0df}.field input,.field select,.field textarea{width:100%;background:#0c1626;border:1px solid #31425a;border-radius:11px;padding:13px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}.chip{border:1px solid #49566a;background:#101b2b;color:#dce4ef;padding:8px 12px;border-radius:30px;font-size:12px}.chip.selected{border-color:var(--gold);color:var(--gold2);background:#d8ad5518}
+.result{background:#0c1727;border:1px solid #34445b;border-radius:14px;padding:15px;margin-top:14px}.result-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--muted);font-size:14px}.result-line strong{color:var(--text)}.big{font-size:27px;color:var(--gold2)!important}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:bold;background:linear-gradient(120deg,#efd18a,#bc8b3d);color:#172033}.btn.secondary{background:#24334a;color:#e5edf8;border:1px solid #3a4b63}.btn.danger{background:#3a202b;color:#ff9aa5;border:1px solid #6c3441}.btn.small{padding:7px 10px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#0d1828;border:1px solid var(--line);border-radius:14px;padding:15px}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}.stat strong{font-size:20px}.green{color:var(--green)!important}.red{color:var(--red)!important}
+.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry-title{font-weight:bold}.entry-meta{font-size:12px;color:var(--muted);margin-top:5px}.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.hidden{display:none!important}footer{text-align:center;color:#718096;font-size:12px;padding:25px 0}
+@media(max-width:760px){.shell{padding:15px}.span-7,.span-5{grid-column:span 12}.stats{grid-template-columns:1fr}.hero{padding:22px}.brand h1{font-size:18px}.pill{display:none}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.tab{flex:1;padding:10px 8px;font-size:12px}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="pill">أدواتك المالية في مكان واحد</div></header>
+<section class="hero"><div class="eyebrow">SMART BUSINESS TOOLS</div><h2>إدارة حساباتك… بذكاء وبساطة</h2><p>احسب النسب والخصومات والأرباح، وسجّل كل اللي ليك واللي عليك في دفتر حسابات منظم وسهل الاستخدام.</p></section>
+<nav class="nav"><button class="tab active" data-page="percent">حاسبة النسب</button><button class="tab" data-page="ledger">دفتر الحسابات</button><button class="tab" data-page="tools">أدوات إضافية</button></nav>
+<main>
+<section id="percent" class="page"><div class="grid">
+<div class="card span-7"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
+<div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="0.01" value="100"></div>
+<div class="field"><label>النسبة المئوية</label><input id="percent" type="number" min="0" step="0.01" value="2"></div>
+<div class="chips" id="percentChips"></div>
+<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">2.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">102.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">98.00 ج.م</strong></div></div>
+</div>
+<div class="card span-5"><h3>طريقة الحساب</h3><p class="sub">النسبة تتحسب من أصل المبلغ، وتقدر تستخدم النتيجة كزيادة أو خصم.</p>
+<div class="result"><div class="result-line"><span>المعادلة</span><strong>المبلغ × النسبة ÷ 100</strong></div><div class="result-line"><span>مثال سريع</span><strong>100 × 2 ÷ 100</strong></div><div class="result-line"><span>الناتج</span><strong class="green">2 جنيه</strong></div></div>
+<p class="sub" style="margin-top:18px">كل الحسابات بتتحدث تلقائيًا بمجرد تغيير الرقم أو النسبة.</p></div>
+</div></section>
+<section id="ledger" class="page hidden"><div class="grid">
+<div class="card span-5"><h3>إضافة حركة جديدة</h3><p class="sub">سجّل المبلغ اللي ليك أو اللي عليك.</p>
+<div class="field"><label>اسم الشخص / وصف العملية</label><input id="entryName" placeholder="مثال: حساب محمد"></div>
+<div class="row"><div class="field"><label>نوع الحساب</label><select id="entryType"><option value="in">ليك</option><option value="out">عليك</option></select></div><div class="field"><label>المبلغ (جنيه)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div>
+<div class="field"><label>ملاحظات (اختياري)</label><textarea id="entryNote" rows="2" placeholder="تفاصيل إضافية..."></textarea></div>
+<button class="btn" id="saveEntry">+ حفظ الحركة</button>
+</div>
+<div class="card span-7"><h3>ملخص الحسابات</h3><p class="sub">إجمالي المستحقات والمديونيات وصافي الحساب.</p>
+<div class="stats"><div class="stat"><span>إجمالي ليك</span><strong class="green" id="totalIn">0.00 ج.م</strong></div><div class="stat"><span>إجمالي عليك</span><strong class="red" id="totalOut">0.00 ج.م</strong></div><div class="stat"><span>صافي الحساب</span><strong id="net">0.00 ج.م</strong></div></div>
+<div class="field" style="margin-top:18px"><label>بحث في الحركات</label><input id="searchEntries" placeholder="ابحث بالاسم أو الملاحظات..."></div>
+<div id="entries"><div class="empty">لسه مفيش حركات مسجلة. ابدأ بإضافة أول حساب.</div></div>
+</div></div></section>
+<section id="tools" class="page hidden"><div class="grid">
+<div class="card span-7"><h3>حاسبة الخصم والزيادة</h3><p class="sub">احسب السعر النهائي بعد خصم أو إضافة نسبة.</p>
+<div class="field"><label>السعر الأصلي</label><input id="toolAmount" type="number" min="0" value="100"></div>
+<div class="row"><div class="field"><label>النسبة %</label><input id="toolPercent" type="number" min="0" value="10"></div><div class="field"><label>نوع العملية</label><select id="toolMode"><option value="minus">خصم</option><option value="plus">زيادة</option></select></div></div>
+<div class="result"><div class="result-line"><span>قيمة الخصم / الزيادة</span><strong id="toolDiff">10.00 ج.م</strong></div><div class="result-line"><span>السعر النهائي</span><strong id="toolFinal" class="big">90.00 ج.م</strong></div></div>
+</div>
+<div class="card span-5"><h3>حاسبة هامش الربح</h3><p class="sub">اعرف مكسبك من سعر الشراء والبيع.</p>
+<div class="field"><label>سعر الشراء</label><input id="buy" type="number" min="0" value="80"></div><div class="field"><label>سعر البيع</label><input id="sell" type="number" min="0" value="100"></div>
+<div class="result"><div class="result-line"><span>الربح</span><strong id="profit" class="green">20.00 ج.م</strong></div><div class="result-line"><span>هامش الربح من البيع</span><strong id="margin">20.00%</strong></div></div>
+</div></div></section>
+</main><footer>بزنس ستور © <span id="year"></span> — أدوات عملية لإدارة حساباتك</footer></div>
+<script>
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));}));
+const chips=[1,2,3,5,10,15,20,25,50];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===2?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
+function calcPercent(){let a=Math.max(0,Number($('amount').value)||0),p=Math.max(0,Number($('percent').value)||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
+$('amount').addEventListener('input',calcPercent);$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent()});calcPercent();
+const STORE='business_store_ledger_v1';let records=[];try{records=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){records=[]}
+function persist(){localStorage.setItem(STORE,JSON.stringify(records))}
+function renderEntries(){let q=$('searchEntries').value.trim().toLowerCase(),filtered=records.filter(r=>(r.name+' '+r.note).toLowerCase().includes(q));let incoming=records.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0),outgoing=records.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0),net=incoming-outgoing;$('totalIn').textContent=money(incoming);$('totalOut').textContent=money(outgoing);$('net').textContent=money(net);$('net').className=net>=0?'green':'red';if(!filtered.length){$('entries').innerHTML='<div class="empty">'+(records.length?'لا توجد نتائج مطابقة للبحث.':'لسه مفيش حركات مسجلة. ابدأ بإضافة أول حساب.')+'</div>';return}
+$('entries').innerHTML=filtered.slice().reverse().map(r=>`<div class="entry"><div><div class="entry-title">${esc(r.name)}</div><div class="entry-meta">${new Date(r.date).toLocaleDateString('ar-EG')} ${r.note?' · '+esc(r.note):''}</div></div><div style="text-align:left"><strong class="${r.type==='in'?'green':'red'}">${r.type==='in'?'+':'−'} ${money(r.amount)}</strong><div style="margin-top:7px"><button class="btn danger small" onclick="deleteEntry('${r.id}')">حذف</button></div></div></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.deleteEntry=id=>{if(confirm('متأكد إنك عاوز تحذف الحركة دي؟')){records=records.filter(r=>r.id!==id);persist();renderEntries()}}
+$('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries()};
+$('searchEntries').addEventListener('input',renderEntries);renderEntries();
+function calcTool(){let a=Math.max(0,Number($('toolAmount').value)||0),p=Math.max(0,Number($('toolPercent').value)||0),d=a*p/100,plus=$('toolMode').value==='plus';$('toolDiff').textContent=money(d);$('toolFinal').textContent=money(plus?a+d:a-d)}
+['toolAmount','toolPercent','toolMode'].forEach(id=>$(id).addEventListener('input',calcTool));calcTool();
+function calcProfit(){let b=Math.max(0,Number($('buy').value)||0),s=Math.max(0,Number($('sell').value)||0),p=s-b,m=s>0?p/s*100:0;$('profit').textContent=money(p);$('profit').className=p>=0?'green':'red';$('margin').textContent=m.toFixed(2)+'%'}
+['buy','sell'].forEach(id=>$(id).addEventListener('input',calcProfit));calcProfit();$('year').textContent=new Date().getFullYear();
+</script></body></html>

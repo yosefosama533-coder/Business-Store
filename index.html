@@ -82,6 +82,35 @@ body.light .ledger-list,body.light .ledger-total{background:#fff}
 .standalone-card .field input,.standalone-card .field select,.standalone-card .field textarea{background:var(--bg);color:var(--text)}
 .standalone-card .btn{width:100%;margin-top:10px}
 
+
+/* Theme-aware ledger and named ledgers */
+.header-actions{display:flex;align-items:center;gap:12px}
+.ledger-title-wrap{display:flex;align-items:center;gap:12px}
+.header-plus{font-size:36px!important;color:#3985ef!important}
+.new-ledger-btn{padding:9px 12px;font-size:12px}
+.ledger-pages{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.ledger-page-chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:20px;padding:8px 14px;white-space:nowrap}
+.ledger-page-chip.active{background:var(--gold);color:#172033;border-color:var(--gold)}
+.page#ledger{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 40px #00012}
+.ledger-list{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.ledger-row{color:var(--text);border-color:var(--line)}
+.ledger-count{background:var(--panel);color:var(--text);border-color:var(--muted)}
+.ledger-add{color:var(--text)}
+.ledger-total{background:var(--panel2);color:var(--text);border-color:var(--line)}
+.ledger-search input{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.ledger-empty{color:var(--muted)}
+.ledger-form,.standalone-card{background:var(--panel);color:var(--text);border-color:var(--line)}
+.ledger-form .field label,.standalone-card .field label{color:var(--text)}
+.ledger-form .field input,.ledger-form .field select,.ledger-form .field textarea,.standalone-card .field input,.standalone-card .field select,.standalone-card .field textarea{background:var(--bg);color:var(--text);border-color:var(--line)}
+body.light .page#ledger{background:#fff;color:#111}
+body.light .ledger-list,body.light .ledger-total{background:#fff;color:#111}
+body.light .ledger-row{color:#111;border-color:#dedede}
+body.light .ledger-count{background:#f7f7f7;color:#111;border-color:#a4a4a4}
+body.light .ledger-search input{background:#fff;color:#111}
+body.light .ledger-form,body.light .standalone-card{background:#fff;color:#111;border-color:#e1e5eb}
+body.light .ledger-form .field label,body.light .standalone-card .field label{color:#344054}
+body.light .ledger-form .field input,body.light .ledger-form .field select,body.light .ledger-form .field textarea,body.light .standalone-card .field input,body.light .standalone-card .field select,body.light .standalone-card .field textarea{background:#fff;color:#111;border-color:#d0d5dd}
+
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
@@ -90,25 +119,44 @@ body.light .ledger-list,body.light .ledger-total{background:#fff}
 <main>
 <section id="percent" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
-<div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="0.01" value="100"></div>
-<div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percent" type="number" min="0" step="0.01" value="5"></div>
+<div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب المبلغ"></div>
+<div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percent" type="text" inputmode="decimal" autocomplete="off" placeholder="اكتب النسبة يدويًا"></div>
 <div class="chips" id="percentChips"></div>
-<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">5.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">105.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">95.00 ج.م</strong></div></div>
+<div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">0.00 ج.م</strong></div></div>
 </div>
 <div class="card span-12"><h3>تقسيم مبلغ بين أشخاص</h3><p class="sub">حدد المبلغ وعدد الأشخاص، واكتب نسبة استحقاق كل شخص.</p>
-<div class="row"><div class="field"><label>المبلغ المراد تقسيمه (جنيه)</label><input id="splitAmount" type="number" min="0" step="0.01" value="500"></div>
-<div class="field"><label>عدد الأشخاص</label><input id="peopleCount" type="number" min="1" max="50" step="1" value="3"></div></div>
+<div class="row"><div class="field"><label>المبلغ المراد تقسيمه (جنيه)</label><input id="splitAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب المبلغ"></div>
+<div class="field"><label>عدد الأشخاص</label><input id="peopleCount" type="number" min="1" max="50" step="1" placeholder="عدد الأشخاص"></div></div>
 <div id="peopleFields" class="row"></div>
-<div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">140%</strong></div><div id="splitResults"></div></div>
+<div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">0%</strong></div><div id="splitResults"></div></div>
 </div>
 </div></section>
 <section id="ledger" class="page hidden">
-<div class="ledger-head"><h3>عملاء</h3></div>
+<div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><button class="ledger-add header-plus" id="addNewAccount" title="إضافة حساب">+</button></div><button class="btn secondary new-ledger-btn" id="openNewLedger">+ دفتر جديد</button></div>
+<div class="ledger-pages" id="ledgerPages"></div>
 <div class="ledger-search"><input id="searchEntries" placeholder="⌕  بحث"></div>
 <div class="ledger-list" id="entries"><div class="ledger-empty">لا توجد حسابات مسجلة بعد.</div></div>
 <div class="ledger-totals"><div class="ledger-total in">ليك<strong id="totalIn">0.00 ج.م</strong></div><div class="ledger-total out">عليك<strong id="totalOut">0.00 ج.م</strong></div></div>
 <div class="ledger-total" style="margin-top:12px">الصافي<strong id="net">0.00 ج.م</strong></div>
-</section> 
+</section>
+<section id="editAccountPage" class="page hidden">
+<div class="standalone-head"><button class="back-btn" id="backFromEdit">←</button><h3>تعديل الحساب</h3></div>
+<div class="standalone-card">
+<div class="field"><label>اسم الحساب</label><input id="editAccountName" placeholder="اسم الحساب"></div>
+<div class="row"><div class="field"><label>الرصيد الحالي</label><input id="editAccountAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="المبلغ"></div>
+<div class="field"><label>نوع الرصيد</label><select id="editAccountType"><option value="in">ليك</option><option value="out">عليك</option></select></div></div>
+<div class="field"><label>التفاصيل والملاحظات</label><textarea id="editAccountNote" rows="4" placeholder="اكتب التفاصيل"></textarea></div>
+<button class="btn" id="saveAccountEdit">حفظ التعديلات</button>
+</div>
+</section>
+<section id="newLedgerPage" class="page hidden">
+<div class="standalone-head"><button class="back-btn" id="backFromNewLedger">←</button><h3>إنشاء دفتر جديد</h3></div>
+<div class="standalone-card">
+<div class="field"><label>اسم الدفتر</label><input id="newLedgerName" placeholder="اكتب اسم الدفتر"></div>
+<button class="btn" id="createLedger">إنشاء الدفتر</button>
+</div>
+</section>
+ 
 <section id="addTransaction" class="page hidden">
 <div class="standalone-head"><button class="back-btn" id="backFromAdd">←</button><h3>إضافة حركة</h3></div>
 <div class="standalone-card">
@@ -123,37 +171,87 @@ body.light .ledger-list,body.light .ledger-total{background:#fff}
 <script>
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
 const themeBtn=$('themeToggle');
+try{if(localStorage.getItem('business_store_theme')==='light')document.body.classList.add('light')}catch(e){}
 function updateThemeIcon(){themeBtn.textContent=document.body.classList.contains('light')?'☀️':'🌙';}
-themeBtn.onclick=()=>{document.body.classList.toggle('light');updateThemeIcon();};
+themeBtn.onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('business_store_theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}updateThemeIcon();};
 updateThemeIcon();
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));}));
 const chips=[5,10,20,30,40,50,60,70,80,90];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===5?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
-function calcPercent(){let a=Math.max(0,Number($('amount').value)||0),p=Math.max(0,Number($('percent').value)||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
-$('amount').addEventListener('input',calcPercent);$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent()});calcPercent();
-const STORE='business_store_ledger_v1';let records=[];try{records=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){records=[]}
-function persist(){localStorage.setItem(STORE,JSON.stringify(records))}
+function calcPercent(){let a=Math.max(0,parseFloat(String($('amount').value).replace(',','.'))||0),p=Math.max(0,parseFloat(String($('percent').value).replace(',','.'))||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
+$('amount').addEventListener('input',calcPercent);
+$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent();});
+$('percent').addEventListener('change',calcPercent);
+$('percent').addEventListener('keyup',calcPercent);
+calcPercent();
+const STORE='business_store_ledger_v1';
+const LEDGERS_STORE='business_store_ledgers_v1';
+let records=[];try{records=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){records=[]}
+let ledgers=[];try{ledgers=JSON.parse(localStorage.getItem(LEDGERS_STORE)||'[]')}catch(e){ledgers=[]}
+if(!ledgers.length)ledgers=[{id:'main',name:'عملاء'}];
+records=records.map(r=>({...r,ledgerId:r.ledgerId||'main'}));
+let activeLedgerId='main', editingAccountKey=null;
+function persist(){localStorage.setItem(STORE,JSON.stringify(records));localStorage.setItem(LEDGERS_STORE,JSON.stringify(ledgers))}
+function currentRecords(){return records.filter(r=>(r.ledgerId||'main')===activeLedgerId)}
+function renderLedgerPages(){
+ $('ledgerPages').innerHTML=ledgers.map(l=>`<button class="ledger-page-chip ${l.id===activeLedgerId?'active':''}" onclick="switchLedger('${l.id}')">${esc(l.name)}</button>`).join('');
+ $('activeLedgerTitle').textContent=(ledgers.find(l=>l.id===activeLedgerId)||ledgers[0]).name;
+}
+window.switchLedger=id=>{activeLedgerId=id;renderLedgerPages();renderEntries()};
+
 function renderEntries(){
- let q=$('searchEntries').value.trim().toLowerCase();
- let incoming=records.filter(r=>r.type==='in').reduce((sum,r)=>sum+r.amount,0);
- let outgoing=records.filter(r=>r.type==='out').reduce((sum,r)=>sum+r.amount,0);
+ let pageRecords=currentRecords(), q=$('searchEntries').value.trim().toLowerCase();
+ let incoming=pageRecords.filter(r=>r.type==='in').reduce((sum,r)=>sum+r.amount,0);
+ let outgoing=pageRecords.filter(r=>r.type==='out').reduce((sum,r)=>sum+r.amount,0);
  let net=incoming-outgoing;
  $('totalIn').textContent=money(incoming);$('totalOut').textContent=money(outgoing);
  $('net').textContent=money(net);$('net').className=net>=0?'green':'red';
  let groups={};
- records.forEach(r=>{let k=r.name.trim().toLowerCase();if(!groups[k])groups[k]={name:r.name,in:0,out:0,count:0,notes:[]};groups[k][r.type==='in'?'in':'out']+=r.amount;groups[k].count++;groups[k].notes.push(r.note||'')});
+ pageRecords.forEach(r=>{let k=r.name.trim().toLowerCase();if(!groups[k])groups[k]={name:r.name,in:0,out:0,count:0,notes:[]};groups[k][r.type==='in'?'in':'out']+=r.amount;groups[k].count++;groups[k].notes.push(r.note||'')});
  let list=Object.values(groups).filter(g=>(g.name+' '+g.notes.join(' ')).toLowerCase().includes(q));
- if(!list.length){$('entries').innerHTML='<div class="ledger-empty">'+(records.length?'لا توجد نتائج مطابقة للبحث.':'لا توجد حسابات مسجلة بعد.')+'</div>';return}
+ if(!list.length){$('entries').innerHTML='<div class="ledger-empty">'+(pageRecords.length?'لا توجد نتائج مطابقة للبحث.':'لا توجد حسابات في هذا الدفتر بعد.')+'</div>';return}
  $('entries').innerHTML=list.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(g=>{
   let balance=g.in-g.out,cls=balance>=0?'up':'down';
   return `<div class="ledger-row" data-account="${encodeURIComponent(g.name)}"><span class="ledger-arrow ${cls}"></span><span class="ledger-balance">${money(Math.abs(balance)).replace(' ج.م','')}</span><span class="ledger-count">${g.count}</span><span class="ledger-name">${esc(g.name)}</span><button class="ledger-add" title="إضافة حركة" onclick="openAddPage('${esc(g.name).replace(/'/g,'&#39;')}')">+</button><div class="account-menu"><button class="edit-account" onclick="editAccount('${encodeURIComponent(g.name)}')">تعديل</button><button class="delete-account" onclick="deleteAccount('${encodeURIComponent(g.name)}')">حذف</button></div></div>`;
  }).join('');
  bindLongPress();
 }
+
 window.openAddPage=name=>{ $('entryName').value=name||''; $('entryAmount').value=''; $('entryNote').value=''; $('entryType').value='in'; showPage('addTransaction'); };
-window.editAccount=encoded=>{const oldName=decodeURIComponent(encoded);const newName=prompt('تعديل اسم الحساب:',oldName);if(newName===null)return;const clean=newName.trim();if(!clean){alert('اسم الحساب لا يمكن أن يكون فارغًا');return;}records.forEach(r=>{if(r.name.trim().toLowerCase()===oldName.trim().toLowerCase())r.name=clean;});persist();renderEntries();};
-window.deleteAccount=encoded=>{const name=decodeURIComponent(encoded);if(confirm('هل تريد حذف الحساب وكل حركاته؟')){records=records.filter(r=>r.name.trim().toLowerCase()!==name.trim().toLowerCase());persist();renderEntries();}};
+window.editAccount=encoded=>{
+ const oldName=decodeURIComponent(encoded), key=oldName.trim().toLowerCase(), rs=currentRecords().filter(r=>r.name.trim().toLowerCase()===key);
+ if(!rs.length)return;
+ editingAccountKey=key;
+ const net=rs.reduce((v,r)=>v+(r.type==='in'?r.amount:-r.amount),0);
+ $('editAccountName').value=rs[0].name;
+ $('editAccountAmount').value=Math.abs(net);
+ $('editAccountType').value=net<0?'out':'in';
+ $('editAccountNote').value=rs.map(r=>r.note).filter(Boolean).join('\n');
+ showPage('editAccountPage');
+};
+window.deleteAccount=encoded=>{const name=decodeURIComponent(encoded);if(confirm('هل تريد حذف الحساب وكل حركاته؟')){records=records.filter(r=>!((r.ledgerId||'main')===activeLedgerId&&r.name.trim().toLowerCase()===name.trim().toLowerCase()));persist();renderEntries();}};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 $('backFromAdd').onclick=()=>showPage('ledger');
+$('addNewAccount').onclick=()=>openAddPage('');
+$('openNewLedger').onclick=()=>{ $('newLedgerName').value=''; showPage('newLedgerPage'); };
+$('backFromNewLedger').onclick=()=>showPage('ledger');
+$('createLedger').onclick=()=>{
+ const name=$('newLedgerName').value.trim();if(!name){alert('اكتب اسم الدفتر');return;}
+ const id='ledger_'+Date.now().toString(36);
+ ledgers.push({id,name});activeLedgerId=id;persist();renderLedgerPages();renderEntries();showPage('ledger');
+};
+$('backFromEdit').onclick=()=>showPage('ledger');
+$('saveAccountEdit').onclick=()=>{
+ const name=$('editAccountName').value.trim(), amount=Number($('editAccountAmount').value);
+ if(!name){alert('اكتب اسم الحساب');return;}if(!Number.isFinite(amount)||amount<0){alert('اكتب مبلغًا صحيحًا');return;}
+ const note=$('editAccountNote').value.trim(), type=$('editAccountType').value;
+ const target=currentRecords().filter(r=>r.name.trim().toLowerCase()===editingAccountKey);
+ if(!target.length)return;
+ const first=target[0], targetIds=new Set(target.map(r=>r.id));
+ records=records.filter(r=>!targetIds.has(r.id));
+ if(amount>0)records.push({...first,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,amount,type,note,date:new Date().toISOString(),ledgerId:activeLedgerId});
+ persist();renderEntries();showPage('ledger');
+};
+
 let pressTimer=null;
 function bindLongPress(){
  document.querySelectorAll('.ledger-row').forEach(row=>{
@@ -165,15 +263,22 @@ function bindLongPress(){
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.deleteEntry=id=>{if(confirm('متأكد إنك عاوز تحذف الحركة دي؟')){records=records.filter(r=>r.id!==id);persist();renderEntries()}}
-$('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries();showPage('ledger')};
-$('searchEntries').addEventListener('input',renderEntries);renderEntries();
+$('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ledgerId:activeLedgerId,name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries();showPage('ledger')};
+$('searchEntries').addEventListener('input',renderEntries);renderLedgerPages();renderEntries();
 
 
 function buildPeopleFields(){
- const count=Math.max(1,Math.min(50,parseInt($('peopleCount').value,10)||1));
+ const raw=$('peopleCount').value.trim();
+ if(!raw){
+  $('peopleFields').innerHTML='';
+  $('splitPercentTotal').textContent='0%';
+  $('splitResults').innerHTML='<div class="result-line"><span>اكتب عدد الأشخاص أولاً</span><strong>—</strong></div>';
+  return;
+ }
+ const count=Math.max(1,Math.min(50,parseInt(raw,10)||1));
  $('peopleCount').value=count;
  const previous=[...document.querySelectorAll('.person-share')].map(x=>x.value);
- $('peopleFields').innerHTML=Array.from({length:count},(_,i)=>`<div class="field"><label>نسبة الشخص ${i+1} %</label><input class="person-share" type="number" min="0" step="0.01" value="${previous[i]!==undefined?previous[i]:(i===2?40:50)}"></div>`).join('');
+ $('peopleFields').innerHTML=Array.from({length:count},(_,i)=>`<div class="field"><label>نسبة الشخص ${i+1} %</label><input class="person-share" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب النسبة" value="${previous[i]!==undefined?previous[i]:''}"></div>`).join('');
  document.querySelectorAll('.person-share').forEach(x=>x.addEventListener('input',calcSplit));
  calcSplit();
 }

@@ -32,37 +32,39 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="pill">أدواتك المالية في مكان واحد</div></header>
 <section class="hero"><div class="eyebrow">SMART BUSINESS TOOLS</div><h2>إدارة حساباتك… بذكاء وبساطة</h2><p>احسب النسب والخصومات والأرباح، وسجّل كل اللي ليك واللي عليك في دفتر حسابات منظم وسهل الاستخدام.</p></section>
-<nav class="nav"><button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="percent">الحاسبات</button><button class="tab" data-page="ledger">دفتر الحسابات</button><button class="tab" data-page="tools">أدوات إضافية</button></nav>
+<nav class="nav"><button class="tab active" data-page="percent">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button></nav>
 <main>
-<section id="home" class="page"><div class="grid">
-<div class="card span-12"><h3>أهلاً بيك في بزنس ستور</h3><p class="sub">اختار القسم اللي محتاجه علشان تظهر أدواته.</p></div>
-<div class="card span-7"><h3>الحاسبات</h3><p class="sub">النسب المئوية وتقسيم المبالغ والخصومات والأرباح.</p><button class="btn" data-open="percent">فتح الحاسبات</button></div>
-<div class="card span-5"><h3>دفتر الحسابات</h3><p class="sub">تابع كل اللي ليك واللي عليك.</p><button class="btn" data-open="ledger">فتح دفتر الحسابات</button></div>
-<div class="card span-12"><h3>أدوات إضافية</h3><p class="sub">حساب الخصم والزيادة وهامش الربح.</p><button class="btn secondary" data-open="tools">فتح الأدوات الإضافية</button></div>
-</div></section>
-<section id="percent" class="page hidden"><div class="grid">
+<section id="percent" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
 <div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="0.01" value="100"></div>
 <div class="field"><label>النسبة المئوية</label><input id="percent" type="number" min="0" step="0.01" value="2"></div>
 <div class="chips" id="percentChips"></div>
 <div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">2.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">102.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">98.00 ج.م</strong></div></div>
 </div>
-</div></section>
-<section id="tools" class="page hidden"><div class="grid">
-<div class="card span-7"><h3>حاسبة الخصم والزيادة</h3><p class="sub">احسب السعر النهائي بعد خصم أو إضافة نسبة.</p>
-<div class="field"><label>السعر الأصلي</label><input id="toolAmount" type="number" min="0" value="100"></div>
-<div class="row"><div class="field"><label>النسبة %</label><input id="toolPercent" type="number" min="0" value="10"></div><div class="field"><label>نوع العملية</label><select id="toolMode"><option value="minus">خصم</option><option value="plus">زيادة</option></select></div></div>
-<div class="result"><div class="result-line"><span>قيمة الخصم / الزيادة</span><strong id="toolDiff">10.00 ج.م</strong></div><div class="result-line"><span>السعر النهائي</span><strong id="toolFinal" class="big">90.00 ج.م</strong></div></div>
+<div class="card span-12"><h3>تقسيم مبلغ بين أشخاص</h3><p class="sub">حدد المبلغ وعدد الأشخاص، واكتب نسبة استحقاق كل شخص.</p>
+<div class="row"><div class="field"><label>المبلغ المراد تقسيمه (جنيه)</label><input id="splitAmount" type="number" min="0" step="0.01" value="500"></div>
+<div class="field"><label>عدد الأشخاص</label><input id="peopleCount" type="number" min="1" max="50" step="1" value="3"></div></div>
+<div id="peopleFields" class="row"></div>
+<div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">140%</strong></div><div id="splitResults"></div></div>
 </div>
-<div class="card span-5"><h3>حاسبة هامش الربح</h3><p class="sub">اعرف مكسبك من سعر الشراء والبيع.</p>
-<div class="field"><label>سعر الشراء</label><input id="buy" type="number" min="0" value="80"></div><div class="field"><label>سعر البيع</label><input id="sell" type="number" min="0" value="100"></div>
-<div class="result"><div class="result-line"><span>الربح</span><strong id="profit" class="green">20.00 ج.م</strong></div><div class="result-line"><span>هامش الربح من البيع</span><strong id="margin">20.00%</strong></div></div>
+</div></section>
+<section id="ledger" class="page hidden"><div class="grid">
+<div class="card span-5"><h3>إضافة حركة جديدة</h3><p class="sub">سجّل المبلغ اللي ليك أو اللي عليك.</p>
+<div class="field"><label>اسم الشخص / وصف العملية</label><input id="entryName" placeholder="مثال: حساب محمد"></div>
+<div class="row"><div class="field"><label>نوع الحساب</label><select id="entryType"><option value="in">ليك</option><option value="out">عليك</option></select></div><div class="field"><label>المبلغ (جنيه)</label><input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div></div>
+<div class="field"><label>ملاحظات (اختياري)</label><textarea id="entryNote" rows="2" placeholder="تفاصيل إضافية..."></textarea></div>
+<button class="btn" id="saveEntry">+ حفظ الحركة</button>
+</div>
+<div class="card span-7"><h3>ملخص الحسابات</h3><p class="sub">إجمالي المستحقات والمديونيات وصافي الحساب.</p>
+<div class="stats"><div class="stat"><span>إجمالي ليك</span><strong class="green" id="totalIn">0.00 ج.م</strong></div><div class="stat"><span>إجمالي عليك</span><strong class="red" id="totalOut">0.00 ج.م</strong></div><div class="stat"><span>صافي الحساب</span><strong id="net">0.00 ج.م</strong></div></div>
+<div class="field" style="margin-top:18px"><label>بحث في الحركات</label><input id="searchEntries" placeholder="ابحث بالاسم أو الملاحظات..."></div>
+<div id="entries"><div class="empty">لسه مفيش حركات مسجلة. ابدأ بإضافة أول حساب.</div></div>
 </div></div></section>
+
 </main><footer>بزنس ستور © <span id="year"></span> — أدوات عملية لإدارة حساباتك</footer></div>
 <script>
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));}));
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.open;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==target));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===target));window.scrollTo({top:0,behavior:'smooth'});}));
 const chips=[1,2,3,5,10,15,20,25,50];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===2?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
 function calcPercent(){let a=Math.max(0,Number($('amount').value)||0),p=Math.max(0,Number($('percent').value)||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
 $('amount').addEventListener('input',calcPercent);$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent()});calcPercent();
@@ -74,10 +76,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 window.deleteEntry=id=>{if(confirm('متأكد إنك عاوز تحذف الحركة دي؟')){records=records.filter(r=>r.id!==id);persist();renderEntries()}}
 $('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries()};
 $('searchEntries').addEventListener('input',renderEntries);renderEntries();
-function calcTool(){let a=Math.max(0,Number($('toolAmount').value)||0),p=Math.max(0,Number($('toolPercent').value)||0),d=a*p/100,plus=$('toolMode').value==='plus';$('toolDiff').textContent=money(d);$('toolFinal').textContent=money(plus?a+d:a-d)}
-['toolAmount','toolPercent','toolMode'].forEach(id=>$(id).addEventListener('input',calcTool));calcTool();
-function calcProfit(){let b=Math.max(0,Number($('buy').value)||0),s=Math.max(0,Number($('sell').value)||0),p=s-b,m=s>0?p/s*100:0;$('profit').textContent=money(p);$('profit').className=p>=0?'green':'red';$('margin').textContent=m.toFixed(2)+'%'}
-['buy','sell'].forEach(id=>$(id).addEventListener('input',calcProfit));calcProfit();
+
+
 function buildPeopleFields(){
  const count=Math.max(1,Math.min(50,parseInt($('peopleCount').value,10)||1));
  $('peopleCount').value=count;

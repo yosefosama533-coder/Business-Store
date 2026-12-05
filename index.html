@@ -118,21 +118,21 @@ body.light .ledger-form .field label,body.light .standalone-card .field label{co
 body.light .ledger-form .field input,body.light .ledger-form .field select,body.light .ledger-form .field textarea,body.light .standalone-card .field input,body.light .standalone-card .field select,body.light .standalone-card .field textarea{background:#fff;color:#111;border-color:#d0d5dd}
 
 
-#calculatorPage{padding:0!important;background:#000!important;color:#fff!important;border:0!important;min-height:calc(100vh - 30px)}
-.calc-card{max-width:620px;margin:0 auto;background:#000!important;color:#fff!important;border:0!important;box-shadow:none!important;padding:18px 2px 28px!important}
-.calc-card>h3,.calc-card>.sub{display:none}
-.calc-top{display:flex;justify-content:space-between;align-items:center;margin:0 8px 12px}
-.calc-top button{width:56px;height:56px;border-radius:50%;border:1px solid #333;background:#151515;color:#f5f5f5;font-size:27px}
-.calc-display{background:transparent;border:0;border-radius:0;padding:0 8px;margin:0 0 22px;font-size:clamp(58px,16vw,92px);font-weight:300;text-align:right;overflow-x:auto;min-height:clamp(230px,48vh,430px);display:flex;align-items:flex-end;justify-content:flex-end;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.calc-keys button{aspect-ratio:1/1;min-height:0;border:1px solid #454545;border-radius:50%;background:#333;color:#f7f7f7;font-size:clamp(27px,7vw,48px);font-weight:400;padding:0}
-.calc-keys button:active{transform:scale(.96);filter:brightness(1.25)}
-.calc-keys .calc-op,.calc-keys .calc-equals{background:#f49b32;color:#fff;border:0;font-size:clamp(34px,8vw,56px)}
-.calc-keys .calc-clear,.calc-keys .calc-delete,.calc-keys .calc-percent{background:#626262;color:#fff;border-color:#777}
-.calc-keys .calc-zero{grid-column:auto}
-.calc-history{display:none;background:#151515;border:1px solid #333;border-radius:18px;padding:16px;margin:0 4px 16px;color:#fff}
-.calc-history.open{display:block}.calc-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.calc-history-head button{border:0;border-radius:10px;padding:8px 13px;background:#333;color:#fff}.calc-history-list{display:grid;gap:8px;max-height:240px;overflow:auto}.calc-history-item{padding:10px 4px;border-bottom:1px solid #333;text-align:right}.calc-history-item small{display:block;color:#aaa;margin-bottom:4px}.calc-history-empty{color:#aaa;text-align:center;padding:20px}
-@media(max-width:420px){.calc-keys{gap:9px}.calc-display{min-height:clamp(210px,44vh,360px)}}
+#calculatorPage{padding:20px!important}
+.calc-card{max-width:620px;margin:0 auto}
+.calc-card>h3{display:block}.calc-card>.sub{display:block}
+.calc-top{display:flex;justify-content:flex-start;align-items:center;margin:8px 0 12px}
+.calc-top button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:25px}
+.calc-display{background:#0c1626;border:1px solid #34445b;border-radius:15px;padding:22px 16px;margin:15px 0;font-size:clamp(32px,8vw,48px);font-weight:bold;text-align:right;overflow-x:auto;min-height:92px;color:var(--text);font-variant-numeric:tabular-nums}
+.calc-keys{display:grid;direction:ltr;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.calc-keys button{min-height:62px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);font-size:23px;font-weight:bold}
+.calc-keys button:active{transform:scale(.97);border-color:var(--gold)}
+.calc-keys .calc-op{color:var(--gold2);background:#d8ad5518}
+.calc-keys .calc-clear{color:#ff8995}.calc-keys .calc-equals{background:linear-gradient(120deg,#efd18a,#bc8b3d);color:#172033;border:0}
+.calc-history{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 16px;color:var(--text)}
+.calc-history.open{display:block}.calc-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.calc-history-head button{border:0;border-radius:10px;padding:8px 13px;background:#ffe9eb;color:#d52f42}.calc-history-list{display:grid;gap:8px;max-height:240px;overflow:auto}.calc-history-item{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}.calc-history-item small{display:block;color:var(--muted);margin-bottom:4px}.calc-history-empty{color:var(--muted);text-align:center;padding:20px}
+body.light .calc-display{background:#fff;color:#172033;border-color:#d0d5dd}
+@media(max-width:420px){.calc-keys{gap:8px}.calc-keys button{min-height:58px;font-size:21px}}
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
@@ -153,7 +153,7 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 <div class="result"><div class="result-line"><span>مجموع النسب</span><strong id="splitPercentTotal">0%</strong></div><div id="splitResults"></div></div>
 </div>
 </div></section>
-<section id="calculatorPage" class="page hidden"><div class="card span-12 calc-card"><div class="calc-top"><button type="button" aria-label="آلة حاسبة">▦</button><button type="button" id="calcHistoryToggle" aria-label="السجل">◷</button></div><div class="calc-history" id="calcHistory"><div class="calc-history-head"><strong>السجل</strong><button type="button" id="clearCalcHistory">حذف السجل</button></div><div class="calc-history-list" id="calcHistoryList"></div></div><div class="calc-display" id="calcDisplay" dir="ltr" aria-live="polite">0</div><div class="calc-keys" id="calcKeys"><button class="calc-clear" data-action="clear">⌫</button><button class="calc-delete" data-action="delete">حذف</button><button class="calc-percent" data-action="percent">%</button><button class="calc-op" data-op="÷">÷</button><button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button><button class="calc-op" data-op="×">×</button><button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button><button class="calc-op" data-op="−">−</button><button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button><button class="calc-op" data-op="+">+</button><button data-action="sign">+/−</button><button data-num="0">0</button><button data-action="decimal">.</button><button class="calc-equals" data-action="equals">=</button></div></div></section>
+<section id="calculatorPage" class="page hidden"><div class="card span-12 calc-card"><h3>آلة حاسبة</h3><p class="sub">عمليات الجمع والطرح والضرب والقسمة وحساب النسبة.</p><div class="calc-top"><button type="button" id="calcHistoryToggle" aria-label="السجل" title="سجل العمليات">◷</button></div><div class="calc-history" id="calcHistory"><div class="calc-history-head"><strong>سجل العمليات</strong><button type="button" id="clearCalcHistory">حذف السجل</button></div><div class="calc-history-list" id="calcHistoryList"></div></div><div class="calc-display" id="calcDisplay" dir="ltr" aria-live="polite">0</div><div class="calc-keys" id="calcKeys"><button class="calc-clear" data-action="clear">⌫</button><button class="calc-delete" data-action="delete">حذف</button><button class="calc-percent" data-action="percent">%</button><button class="calc-op" data-op="÷">÷</button><button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button><button class="calc-op" data-op="×">×</button><button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button><button class="calc-op" data-op="−">−</button><button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button><button class="calc-op" data-op="+">+</button><button data-action="sign">+/−</button><button data-num="0">0</button><button data-action="decimal">.</button><button class="calc-equals" data-action="equals">=</button></div></div></section>
 <section id="ledger" class="page hidden">
 <div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><button class="ledger-add header-plus" id="addNewAccount" title="إضافة حساب">+</button></div><button class="btn secondary new-ledger-btn" id="openNewLedger">+ دفتر جديد</button></div>
 <div class="ledger-pages" id="ledgerPages"></div>

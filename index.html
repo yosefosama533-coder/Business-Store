@@ -91,6 +91,12 @@ body.light .ledger-list,body.light .ledger-total{background:#fff}
 .ledger-pages{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
 .ledger-page-chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:20px;padding:8px 14px;white-space:nowrap}
 .ledger-page-chip.active{background:var(--gold);color:#172033;border-color:var(--gold)}
+.ledger-chip-wrap{position:relative;display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
+.ledger-chip-menu{display:none;gap:6px;padding-top:6px}
+.ledger-chip-wrap.menu-open .ledger-chip-menu{display:flex}
+.ledger-chip-menu button{border:0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:bold}
+.ledger-chip-menu .edit-ledger{background:#e8f1ff;color:#2463bd}
+.ledger-chip-menu .delete-ledger{background:#ffe9eb;color:#d52f42}
 .page#ledger{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 40px #00012}
 .ledger-list{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .ledger-row{color:var(--text);border-color:var(--line)}
@@ -115,12 +121,12 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
 <section class="hero"><div class="eyebrow">SMART BUSINESS TOOLS</div><h2>إدارة حساباتك… بذكاء وبساطة</h2><p>احسب النسب والخصومات والأرباح، وسجّل كل اللي ليك واللي عليك في دفتر حسابات منظم وسهل الاستخدام.</p></section>
-<nav class="nav"><button class="tab active" data-page="percent">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button></nav>
+<nav class="nav"><button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button></nav>
 <main>
-<section id="percent" class="page"><div class="grid">
+<section id="percentPage" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
 <div class="field"><label>المبلغ الأساسي (جنيه)</label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="اكتب المبلغ"></div>
-<div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percent" type="text" inputmode="decimal" autocomplete="off" placeholder="اكتب النسبة يدويًا"></div>
+<div class="field"><label>النسبة المئوية (اكتب أي رقم يدويًا)</label><input id="percentRate" type="text" inputmode="decimal" autocomplete="off" placeholder="اكتب النسبة يدويًا"></div>
 <div class="chips" id="percentChips"></div>
 <div class="result"><div class="result-line"><span>قيمة النسبة</span><strong id="percentValue" class="big">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الإضافة</span><strong id="added">0.00 ج.م</strong></div><div class="result-line"><span>الإجمالي بعد الخصم</span><strong id="subtracted">0.00 ج.م</strong></div></div>
 </div>
@@ -147,6 +153,13 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 <div class="field"><label>نوع الرصيد</label><select id="editAccountType"><option value="in">ليك</option><option value="out">عليك</option></select></div></div>
 <div class="field"><label>التفاصيل والملاحظات</label><textarea id="editAccountNote" rows="4" placeholder="اكتب التفاصيل"></textarea></div>
 <button class="btn" id="saveAccountEdit">حفظ التعديلات</button>
+</div>
+</section>
+<section id="editLedgerPage" class="page hidden">
+<div class="standalone-head"><button class="back-btn" id="backFromEditLedger">←</button><h3>تعديل اسم الدفتر</h3></div>
+<div class="standalone-card">
+<div class="field"><label>اسم الدفتر</label><input id="editLedgerName" placeholder="اسم الدفتر"></div>
+<button class="btn" id="saveLedgerEdit">حفظ الاسم</button>
 </div>
 </section>
 <section id="newLedgerPage" class="page hidden">
@@ -176,12 +189,12 @@ function updateThemeIcon(){themeBtn.textContent=document.body.classList.contains
 themeBtn.onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('business_store_theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}updateThemeIcon();};
 updateThemeIcon();
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));}));
-const chips=[5,10,20,30,40,50,60,70,80,90];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===5?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percent').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
-function calcPercent(){let a=Math.max(0,parseFloat(String($('amount').value).replace(',','.'))||0),p=Math.max(0,parseFloat(String($('percent').value).replace(',','.'))||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
+const chips=[5,10,20,30,40,50,60,70,80,90];chips.forEach(n=>{let b=document.createElement('button');b.className='chip'+(n===5?' selected':'');b.textContent=n+'%';b.onclick=()=>{$('percentRate').value=n;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));calcPercent()};$('percentChips').appendChild(b)});
+function calcPercent(){let a=Math.max(0,parseFloat(String($('amount').value).replace(',','.'))||0),p=Math.max(0,parseFloat(String($('percentRate').value).replace(',','.'))||0),v=a*p/100;$('percentValue').textContent=money(v);$('added').textContent=money(a+v);$('subtracted').textContent=money(a-v)}
 $('amount').addEventListener('input',calcPercent);
-$('percent').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percent').value+'%')));calcPercent();});
-$('percent').addEventListener('change',calcPercent);
-$('percent').addEventListener('keyup',calcPercent);
+$('percentRate').addEventListener('input',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('selected',b.textContent===($('percentRate').value+'%')));calcPercent();});
+$('percentRate').addEventListener('change',calcPercent);
+$('percentRate').addEventListener('keyup',calcPercent);
 calcPercent();
 const STORE='business_store_ledger_v1';
 const LEDGERS_STORE='business_store_ledgers_v1';
@@ -193,10 +206,16 @@ let activeLedgerId='main', editingAccountKey=null;
 function persist(){localStorage.setItem(STORE,JSON.stringify(records));localStorage.setItem(LEDGERS_STORE,JSON.stringify(ledgers))}
 function currentRecords(){return records.filter(r=>(r.ledgerId||'main')===activeLedgerId)}
 function renderLedgerPages(){
- $('ledgerPages').innerHTML=ledgers.map(l=>`<button class="ledger-page-chip ${l.id===activeLedgerId?'active':''}" onclick="switchLedger('${l.id}')">${esc(l.name)}</button>`).join('');
+ $('ledgerPages').innerHTML=ledgers.map(l=>`<div class="ledger-chip-wrap" data-ledger="${esc(l.id)}"><button class="ledger-page-chip ${l.id===activeLedgerId?'active':''}" onclick="switchLedger('${esc(l.id)}')">${esc(l.name)}</button><div class="ledger-chip-menu"><button class="edit-ledger" onclick="editLedger('${esc(l.id)}')">تعديل</button><button class="delete-ledger" onclick="deleteLedger('${esc(l.id)}')">حذف</button></div></div>`).join('');
  $('activeLedgerTitle').textContent=(ledgers.find(l=>l.id===activeLedgerId)||ledgers[0]).name;
+ bindLedgerLongPress();
 }
 window.switchLedger=id=>{activeLedgerId=id;renderLedgerPages();renderEntries()};
+let editingLedgerId=null;
+window.editLedger=id=>{const ledger=ledgers.find(l=>l.id===id);if(!ledger)return;editingLedgerId=id;$('editLedgerName').value=ledger.name;showPage('editLedgerPage')};
+window.deleteLedger=id=>{const ledger=ledgers.find(l=>l.id===id);if(!ledger)return;if(ledgers.length===1){alert('لازم يفضل عندك دفتر واحد على الأقل.');return;}if(!confirm('هل تريد حذف دفتر «'+ledger.name+'» وكل الحسابات والحركات الموجودة بداخله؟'))return;ledgers=ledgers.filter(l=>l.id!==id);records=records.filter(r=>(r.ledgerId||'main')!==id);if(activeLedgerId===id)activeLedgerId=ledgers[0].id;persist();renderLedgerPages();renderEntries()};
+$('backFromEditLedger').onclick=()=>showPage('ledger');
+$('saveLedgerEdit').onclick=()=>{const name=$('editLedgerName').value.trim();if(!name){alert('اكتب اسم الدفتر');return;}const ledger=ledgers.find(l=>l.id===editingLedgerId);if(!ledger)return;ledger.name=name;persist();renderLedgerPages();showPage('ledger')};
 
 function renderEntries(){
  let pageRecords=currentRecords(), q=$('searchEntries').value.trim().toLowerCase();
@@ -253,6 +272,12 @@ $('saveAccountEdit').onclick=()=>{
 };
 
 let pressTimer=null;
+function bindLedgerLongPress(){
+ document.querySelectorAll('.ledger-chip-wrap').forEach(wrap=>{
+  wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.ledger-chip-menu'))return;clearTimeout(pressTimer);pressTimer=setTimeout(()=>{document.querySelectorAll('.ledger-chip-wrap').forEach(x=>x.classList.remove('menu-open'));wrap.classList.add('menu-open')},550)});
+  ['pointerup','pointerleave','pointercancel','contextmenu'].forEach(ev=>wrap.addEventListener(ev,e=>{if(ev==='contextmenu')e.preventDefault();clearTimeout(pressTimer)}));
+ });
+}
 function bindLongPress(){
  document.querySelectorAll('.ledger-row').forEach(row=>{
   row.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;clearTimeout(pressTimer);pressTimer=setTimeout(()=>{document.querySelectorAll('.ledger-row').forEach(r=>r.classList.remove('menu-open'));row.classList.add('menu-open');},550);});

@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
+<meta name="description" content="بزنس ستور - إدارة الحسابات والسجلات والحاسبة">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بزنس ستور">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>بزنس ستور | Business Store</title>
 <style>
 :root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--gold:#d8ad55;--gold2:#f0d28d;--text:#f4f5f7;--muted:#9aa8bc;--green:#2fca83;--red:#ff6474;--line:#26354c}
@@ -348,4 +354,12 @@ $('calcHistoryToggle').addEventListener('click',()=>{$('calcHistory').classList.
 $('clearCalcHistory').addEventListener('click',()=>{if(!calcHistory.length)return;if(confirm('هل تريد حذف سجل العمليات بالكامل؟')){calcHistory=[];localStorage.removeItem('businessStoreCalcHistory');renderCalcHistory();}});
 renderCalcHistory();
 $('year').textContent=new Date().getFullYear();
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('تعذر تسجيل وضع العمل دون إنترنت:', err));
+  });
+}
+</script>
+</body></html>

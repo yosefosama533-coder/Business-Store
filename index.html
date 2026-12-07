@@ -19,9 +19,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f4d48d,#a87827);display:grid;place-items:center;color:#152033;font-weight:900;font-size:25px;box-shadow:0 8px 25px #d8ad5533}
 .brand h1{font-size:22px;margin:0}.brand small{color:var(--muted);letter-spacing:1.5px}
 .pill{border:1px solid #6e572f;color:var(--gold2);background:#d8ad5514;border-radius:30px;padding:9px 13px;font-size:12px}
-.hero{padding:27px;border:1px solid #34445a;border-radius:24px;background:linear-gradient(115deg,#1b2b43dd,#121d30ee);box-shadow:0 18px 55px #0004;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8ad5522;border-radius:50%;left:-65px;top:-105px;box-shadow:0 0 0 25px #d8ad5508,0 0 0 55px #d8ad5505}
-.eyebrow{color:var(--gold2);font-size:12px;letter-spacing:2px}.hero h2{font-size:clamp(25px,4vw,38px);margin:12px 0}.hero p{color:var(--muted);line-height:1.8;margin:0;max-width:650px}
 .nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);color:var(--muted);background:#111b2b;padding:11px 16px;border-radius:12px}.tab.active{background:linear-gradient(120deg,#e9c778,#bd8c39);color:#172033;border-color:transparent;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 12px 35px #0002}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-12{grid-column:span 12}
 .card h3{margin:0 0 7px;font-size:18px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.7}
@@ -67,7 +64,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .header-actions{display:flex;align-items:center;gap:12px}
 .theme-toggle{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);font-size:21px}
 body.light{--bg:#f2f4f8;--panel:#fff;--panel2:#fff;--text:#172033;--muted:#667085;--line:#d9dee8;background:#f2f4f8;color:#172033}
-body.light .hero{background:linear-gradient(115deg,#fff,#edf1f7);border-color:#dce2eb}
 body.light .card{background:#fff;border-color:#e0e5ed}
 body.light .field input,body.light .field select,body.light .field textarea{background:#fff;color:#172033;border-color:#cfd6e2}
 body.light .tab{background:#fff;color:#536176;border-color:#d9dee8}
@@ -139,10 +135,110 @@ body.light .ledger-form .field input,body.light .ledger-form .field select,body.
 .calc-history.open{display:block}.calc-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.calc-history-head button{border:0;border-radius:10px;padding:8px 13px;background:#ffe9eb;color:#d52f42}.calc-history-list{display:grid;gap:8px;max-height:240px;overflow:auto}.calc-history-item{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right}.calc-history-item small{display:block;color:var(--muted);margin-bottom:4px}.calc-history-empty{color:var(--muted);text-align:center;padding:20px}
 body.light .calc-display{background:#fff;color:#172033;border-color:#d0d5dd}
 @media(max-width:420px){.calc-keys{gap:8px}.calc-keys button{min-height:58px;font-size:21px}}
+
+/* Full-width, screen-filling application layout */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+}
+.shell {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px 20px;
+}
+header {
+  width: 100%;
+  padding: 10px 0 16px;
+}
+.nav {
+  width: 100%;
+  margin: 12px 0 16px;
+}
+.nav .tab {
+  flex: 1 1 0;
+  min-height: 48px;
+}
+main, .page, .grid {
+  width: 100%;
+}
+.page {
+  min-height: calc(100vh - 145px);
+}
+.card {
+  width: 100%;
+}
+.standalone-card {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 210px);
+  margin: 0;
+}
+#calculatorPage {
+  padding: 0 !important;
+  min-height: calc(100vh - 145px);
+}
+.calc-card {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 145px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.calc-keys {
+  flex: 1;
+  align-content: stretch;
+}
+.calc-keys button {
+  min-height: clamp(58px, 10vh, 100px);
+}
+#ledger {
+  min-height: calc(100vh - 145px);
+}
+footer {
+  padding: 12px 0;
+}
+@media (max-width: 760px) {
+  .shell {
+    padding: 10px;
+  }
+  header {
+    padding: 8px 0 12px;
+  }
+  .nav {
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  .nav .tab {
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+  .page {
+    min-height: calc(100vh - 125px);
+  }
+  .card {
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .standalone-card {
+    min-height: calc(100vh - 175px);
+    padding: 16px;
+  }
+  #calculatorPage, .calc-card {
+    min-height: calc(100vh - 125px);
+  }
+}
+
 </style></head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
-<section class="hero"><div class="eyebrow">SMART BUSINESS TOOLS</div><h2>إدارة حساباتك… بذكاء وبساطة</h2><p>احسب النسب والخصومات والأرباح، وسجّل كل اللي ليك واللي عليك في دفتر حسابات منظم وسهل الاستخدام.</p></section>
 <nav class="nav"><button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button><button class="tab" data-page="calculatorPage">آلة حاسبة</button></nav>
 <main>
 <section id="percentPage" class="page"><div class="grid">

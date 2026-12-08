@@ -236,10 +236,44 @@ footer {
   }
 }
 
+
+/* Top navigation and expanded app workspace */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:7px 0 12px}
+.top-nav{display:flex;flex:1;min-width:0;flex-wrap:nowrap;gap:7px;margin:0}
+.top-nav .tab{flex:1 1 0;min-width:0;white-space:nowrap;padding:13px 10px;font-size:14px}
+.header-actions{flex:0 0 auto}
+.shell{width:100%;max-width:none;margin:0;padding:10px 14px!important}
+main,.page,.grid{width:100%}
+.page{min-height:calc(100vh - 80px)}
+#ledger{min-height:calc(100vh - 80px)}
+.ledger-add-wrap{position:relative;display:inline-flex}
+.ledger-add-menu{position:absolute;z-index:40;top:calc(100% + 8px);right:0;min-width:175px;display:flex;flex-direction:column;gap:5px;padding:7px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 12px 30px #0005}
+.ledger-add-menu button{width:100%;border:0;border-radius:9px;padding:12px 14px;text-align:right;background:var(--panel2);color:var(--text)}
+.ledger-row{cursor:pointer;transition:background .15s ease}
+.ledger-row:active{background:#d8ad5518}
+.ledger-row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.account-menu{display:none!important}
+@media(max-width:760px){
+ .shell{padding:8px!important}
+ .topbar{gap:7px;padding:5px 0 9px}
+ .top-nav{gap:4px;overflow-x:auto;scrollbar-width:none}
+ .top-nav::-webkit-scrollbar{display:none}
+ .top-nav .tab{flex:1 0 auto;padding:10px 8px;font-size:12px}
+ .theme-toggle{width:40px;height:40px}
+ .page,#ledger{min-height:calc(100vh - 68px)}
+}
+@media(max-width:420px){.top-nav .tab{font-size:11px;padding:9px 6px}}
+
 </style></head>
 <body><div class="shell">
-<header><div class="brand"><div class="logo">B</div><div><h1>بزنس ستور</h1><small>BUSINESS STORE</small></div></div><div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button><div class="pill">أدواتك المالية في مكان واحد</div></div></header>
-<nav class="nav"><button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button><button class="tab" data-page="ledger">دفتر الحسابات</button><button class="tab" data-page="calculatorPage">آلة حاسبة</button></nav>
+<header class="topbar">
+<nav class="nav top-nav">
+<button class="tab active" data-page="percentPage">حاسبة النسب وتقسيم المبالغ</button>
+<button class="tab" data-page="ledger">دفتر الحسابات</button>
+<button class="tab" data-page="calculatorPage">آلة حاسبة</button>
+</nav>
+<div class="header-actions"><button id="themeToggle" class="theme-toggle" aria-label="تغيير المظهر">☀️</button></div>
+</header>
 <main>
 <section id="percentPage" class="page"><div class="grid">
 <div class="card span-12"><h3>حاسبة النسبة المئوية</h3><p class="sub">اكتب المبلغ وحدد النسبة، وهتشوف قيمة النسبة والإجمالي فورًا.</p>
@@ -257,7 +291,7 @@ footer {
 </div></section>
 <section id="calculatorPage" class="page hidden"><div class="card span-12 calc-card"><h3>آلة حاسبة</h3><p class="sub">عمليات الجمع والطرح والضرب والقسمة وحساب النسبة.</p><div class="calc-top"><button type="button" id="calcHistoryToggle" aria-label="السجل" title="سجل العمليات">◷</button></div><div class="calc-history" id="calcHistory"><div class="calc-history-head"><strong>سجل العمليات</strong><button type="button" id="clearCalcHistory">حذف السجل</button></div><div class="calc-history-list" id="calcHistoryList"></div></div><div class="calc-display" id="calcDisplay" dir="ltr" aria-live="polite">0</div><div class="calc-keys" id="calcKeys"><button class="calc-clear" data-action="clear">⌫</button><button class="calc-delete" data-action="delete">حذف</button><button class="calc-percent" data-action="percent">%</button><button class="calc-op" data-op="÷">÷</button><button data-num="7">7</button><button data-num="8">8</button><button data-num="9">9</button><button class="calc-op" data-op="×">×</button><button data-num="4">4</button><button data-num="5">5</button><button data-num="6">6</button><button class="calc-op" data-op="−">−</button><button data-num="1">1</button><button data-num="2">2</button><button data-num="3">3</button><button class="calc-op" data-op="+">+</button><button data-action="sign">+/−</button><button data-num="0">0</button><button data-action="decimal">.</button><button class="calc-equals" data-action="equals">=</button></div></div></section>
 <section id="ledger" class="page hidden">
-<div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><button class="ledger-add header-plus" id="addNewAccount" title="إضافة حساب">+</button></div><button class="btn secondary new-ledger-btn" id="openNewLedger">+ دفتر جديد</button></div>
+<div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><div class="ledger-add-wrap"><button class="ledger-add header-plus" id="addNewAccount" title="إضافة">+</button><div class="ledger-add-menu hidden" id="ledgerAddMenu"><button type="button" id="menuAddTransaction">إضافة حركة</button><button type="button" id="menuAddLedger">إضافة دفتر جديد</button></div></div></div></div>
 <div class="ledger-pages" id="ledgerPages"></div>
 <div class="ledger-search"><input id="searchEntries" placeholder="⌕  بحث"></div>
 <div class="ledger-list" id="entries"><div class="ledger-empty">لا توجد حسابات مسجلة بعد.</div></div>
@@ -272,6 +306,7 @@ footer {
 <div class="field"><label>نوع الرصيد</label><select id="editAccountType"><option value="in">ليك</option><option value="out">عليك</option></select></div></div>
 <div class="field"><label>التفاصيل والملاحظات</label><textarea id="editAccountNote" rows="4" placeholder="اكتب التفاصيل"></textarea></div>
 <button class="btn" id="saveAccountEdit">حفظ التعديلات</button>
+<button class="btn danger" id="deleteAccountFromEdit" type="button" style="width:100%;margin-top:10px">حذف الحساب</button>
 </div>
 </section>
 <section id="editLedgerPage" class="page hidden">
@@ -349,7 +384,7 @@ function renderEntries(){
  if(!list.length){$('entries').innerHTML='<div class="ledger-empty">'+(pageRecords.length?'لا توجد نتائج مطابقة للبحث.':'لا توجد حسابات في هذا الدفتر بعد.')+'</div>';return}
  $('entries').innerHTML=list.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(g=>{
   let balance=g.in-g.out,cls=balance>=0?'up':'down';
-  return `<div class="ledger-row" data-account="${encodeURIComponent(g.name)}"><span class="ledger-arrow ${cls}"></span><span class="ledger-balance">${money(Math.abs(balance)).replace(' ج.م','')}</span><span class="ledger-count">${g.count}</span><span class="ledger-name">${esc(g.name)}</span><button class="ledger-add" title="إضافة حركة" onclick="openAddPage('${esc(g.name).replace(/'/g,'&#39;')}')">+</button><div class="account-menu"><button class="edit-account" onclick="editAccount('${encodeURIComponent(g.name)}')">تعديل</button><button class="delete-account" onclick="deleteAccount('${encodeURIComponent(g.name)}')">حذف</button></div></div>`;
+  return `<div class="ledger-row" data-account="${encodeURIComponent(g.name)}" role="button" tabindex="0" aria-label="تعديل حساب ${esc(g.name)}"><span class="ledger-arrow ${cls}"></span><span class="ledger-balance">${money(Math.abs(balance)).replace(' ج.م','')}</span><span class="ledger-count">${g.count}</span><span class="ledger-name">${esc(g.name)}</span><button class="ledger-add" title="إضافة حركة" onclick="event.stopPropagation();openAddPage('${esc(g.name).replace(/'/g,'&#39;')}')">+</button></div>`;
  }).join('');
  bindLongPress();
 }
@@ -369,8 +404,18 @@ window.editAccount=encoded=>{
 window.deleteAccount=encoded=>{const name=decodeURIComponent(encoded);if(confirm('هل تريد حذف الحساب وكل حركاته؟')){records=records.filter(r=>!((r.ledgerId||'main')===activeLedgerId&&r.name.trim().toLowerCase()===name.trim().toLowerCase()));persist();renderEntries();}};
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 $('backFromAdd').onclick=()=>showPage('ledger');
-$('addNewAccount').onclick=()=>openAddPage('');
-$('openNewLedger').onclick=()=>{ $('newLedgerName').value=''; showPage('newLedgerPage'); };
+$('addNewAccount').onclick=e=>{e.stopPropagation();$('ledgerAddMenu').classList.toggle('hidden');};
+$('menuAddTransaction').onclick=()=>{$('ledgerAddMenu').classList.add('hidden');openAddPage('');};
+$('menuAddLedger').onclick=()=>{$('ledgerAddMenu').classList.add('hidden');$('newLedgerName').value='';showPage('newLedgerPage');};
+document.addEventListener('click',e=>{if(!e.target.closest('.ledger-add-wrap'))$('ledgerAddMenu').classList.add('hidden');});
+$('deleteAccountFromEdit').onclick=()=>{
+ if(!editingAccountKey)return;
+ if(!confirm('هل تريد حذف الحساب وكل حركاته؟'))return;
+ const key=editingAccountKey;
+ records=records.filter(r=>!((r.ledgerId||'main')===activeLedgerId&&r.name.trim().toLowerCase()===key));
+ editingAccountKey=null;persist();renderEntries();showPage('ledger');
+};
+
 $('backFromNewLedger').onclick=()=>showPage('ledger');
 $('createLedger').onclick=()=>{
  const name=$('newLedgerName').value.trim();if(!name){alert('اكتب اسم الدفتر');return;}
@@ -399,8 +444,8 @@ function bindLedgerLongPress(){
 }
 function bindLongPress(){
  document.querySelectorAll('.ledger-row').forEach(row=>{
-  row.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;clearTimeout(pressTimer);pressTimer=setTimeout(()=>{document.querySelectorAll('.ledger-row').forEach(r=>r.classList.remove('menu-open'));row.classList.add('menu-open');},550);});
-  ['pointerup','pointerleave','pointercancel','contextmenu'].forEach(ev=>row.addEventListener(ev,e=>{if(ev==='contextmenu')e.preventDefault();clearTimeout(pressTimer);}));
+  row.addEventListener('click',e=>{if(e.target.closest('button'))return;editAccount(row.dataset.account);});
+  row.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();editAccount(row.dataset.account);}});
  });
 }
 

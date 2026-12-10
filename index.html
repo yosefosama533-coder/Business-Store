@@ -37,6 +37,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;pa
 .ledger-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .ledger-head h3{font-size:23px;margin:0}
 .ledger-search{position:relative;margin:16px 0 22px}
+.entry-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.entry-filter{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:22px;padding:9px 16px;font-weight:700;cursor:pointer}
+.entry-filter.active{background:var(--gold);color:#172033;border-color:var(--gold)}
 .ledger-search input{width:100%;background:#fff;color:#151515;border:0;border-radius:40px;padding:17px 20px;box-shadow:0 8px 35px #00012;font-size:17px}
 .ledger-list{background:#fff;color:#111;border-radius:18px;padding:0 14px;overflow:hidden}
 .ledger-row{display:grid;grid-template-columns:34px minmax(78px,1fr) 40px minmax(110px,2fr) 40px;align-items:center;gap:8px;min-height:88px;border-bottom:1px solid #dedede;padding:10px 0}
@@ -339,6 +342,7 @@ footer{display:none}
 <div class="ledger-head"><div class="ledger-title-wrap"><h3 id="activeLedgerTitle">عملاء</h3><div class="ledger-add-wrap"><button class="ledger-add header-plus" id="addNewAccount" title="إضافة">+</button><div class="ledger-add-menu hidden" id="ledgerAddMenu"><button type="button" id="menuAddTransaction">إضافة حركة</button><button type="button" id="menuAddLedger">إضافة دفتر جديد</button></div></div></div></div>
 <div class="ledger-pages" id="ledgerPages"></div>
 <div class="ledger-search"><input id="searchEntries" placeholder="⌕  بحث"></div>
+<div class="entry-filters" role="group" aria-label="تصفية الحركات"><button type="button" class="entry-filter active" data-entry-filter="all">الكل</button><button type="button" class="entry-filter" data-entry-filter="out">عليك فقط</button><button type="button" class="entry-filter" data-entry-filter="in">ليك فقط</button></div>
 <div class="ledger-list" id="entries"><div class="ledger-empty">لا توجد حسابات مسجلة بعد.</div></div>
 <div class="ledger-totals"><div class="ledger-total in">ليك<strong id="totalIn">0 ج.م</strong></div><div class="ledger-total out">عليك<strong id="totalOut">0 ج.م</strong></div></div>
 <div class="ledger-total" style="margin-top:12px">الصافي<strong id="net">0 ج.م</strong></div>
@@ -428,7 +432,7 @@ let records=[];try{records=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e
 let ledgers=[];try{ledgers=JSON.parse(localStorage.getItem(LEDGERS_STORE)||'[]')}catch(e){ledgers=[]}
 if(!ledgers.length)ledgers=[{id:'main',name:'عملاء'}];
 records=records.map(r=>({...r,ledgerId:r.ledgerId||'main'}));
-let activeLedgerId=(ledgers[0]&&ledgers[0].id)||'main', editingAccountKey=null;
+let activeLedgerId=(ledgers[0]&&ledgers[0].id)||'main', editingAccountKey=null, activeEntryFilter='all';
 function persist(){localStorage.setItem(STORE,JSON.stringify(records));localStorage.setItem(LEDGERS_STORE,JSON.stringify(ledgers))}
 function currentRecords(){return records.filter(r=>(r.ledgerId||'main')===activeLedgerId)}
 function renderLedgerPages(){
@@ -444,7 +448,10 @@ $('backFromEditLedger').onclick=()=>showPage('ledger');
 $('saveLedgerEdit').onclick=()=>{const name=$('editLedgerName').value.trim();if(!name){alert('اكتب اسم الدفتر');return;}const ledger=ledgers.find(l=>l.id===editingLedgerId);if(!ledger)return;ledger.name=name;persist();renderLedgerPages();showPage('ledger')};
 
 function renderEntries(){
- let pageRecords=currentRecords(), q=$('searchEntries').value.trim().toLowerCase();
+ let allPageRecords=currentRecords();
+ let pageRecords=activeEntryFilter==='all'?allPageRecords:allPageRecords.filter(r=>r.type===activeEntryFilter);
+ let q=$('searchEntries').value.trim().toLowerCase();
+ document.querySelectorAll('[data-entry-filter]').forEach(b=>b.classList.toggle('active',b.dataset.entryFilter===activeEntryFilter));
  let incoming=pageRecords.filter(r=>r.type==='in').reduce((sum,r)=>sum+r.amount,0);
  let outgoing=pageRecords.filter(r=>r.type==='out').reduce((sum,r)=>sum+r.amount,0);
  let net=incoming-outgoing;
@@ -453,7 +460,7 @@ function renderEntries(){
  let groups={};
  pageRecords.forEach(r=>{let k=r.name.trim().toLowerCase();if(!groups[k])groups[k]={name:r.name,in:0,out:0,count:0,notes:[]};groups[k][r.type==='in'?'in':'out']+=r.amount;groups[k].count++;groups[k].notes.push(r.note||'')});
  let list=Object.values(groups).filter(g=>(g.name+' '+g.notes.join(' ')).toLowerCase().includes(q));
- if(!list.length){$('entries').innerHTML='<div class="ledger-empty">'+(pageRecords.length?'لا توجد نتائج مطابقة للبحث.':'لا توجد حسابات في هذا الدفتر بعد.')+'</div>';return}
+ if(!list.length){let msg=allPageRecords.length?(q?'لا توجد نتائج مطابقة للبحث.':(activeEntryFilter==='out'?'لا توجد مبالغ عليك في هذا الدفتر.':activeEntryFilter==='in'?'لا توجد مبالغ ليك في هذا الدفتر.':'لا توجد نتائج.')):'لا توجد حسابات في هذا الدفتر بعد.';$('entries').innerHTML='<div class="ledger-empty">'+msg+'</div>';return}
  $('entries').innerHTML=list.sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(g=>{
   let balance=g.in-g.out,cls=balance>=0?'up':'down';
   return `<div class="ledger-row" data-account="${encodeURIComponent(g.name)}" role="button" tabindex="0" aria-label="تعديل حساب ${esc(g.name)}"><span class="ledger-arrow ${cls}"></span><span class="ledger-balance">${money(Math.abs(balance)).replace(' ج.م','')}</span><span class="ledger-count">${g.count}</span><span class="ledger-name">${esc(g.name)}</span><button class="ledger-add" title="إضافة حركة" onclick="event.stopPropagation();openAddPage('${esc(g.name).replace(/'/g,'&#39;')}')">+</button></div>`;
@@ -570,7 +577,7 @@ $('saveTxCalcMovement').onclick=()=>{
 };
 
 $('saveEntry').onclick=()=>{let name=$('entryName').value.trim(),amount=Number($('entryAmount').value);if(!name){alert('اكتب اسم الشخص أو وصف العملية');return}if(!(amount>0)){alert('اكتب مبلغ صحيح أكبر من صفر');return}records.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ledgerId:activeLedgerId,name,amount,type:$('entryType').value,note:$('entryNote').value.trim(),date:new Date().toISOString()});persist();$('entryName').value='';$('entryAmount').value='';$('entryNote').value='';renderEntries();showPage('ledger')};
-$('searchEntries').addEventListener('input',renderEntries);renderLedgerPages();renderEntries();
+$('searchEntries').addEventListener('input',renderEntries);document.querySelectorAll('[data-entry-filter]').forEach(b=>b.addEventListener('click',()=>{activeEntryFilter=b.dataset.entryFilter;renderEntries()}));renderLedgerPages();renderEntries();
 
 
 function buildPeopleFields(){
